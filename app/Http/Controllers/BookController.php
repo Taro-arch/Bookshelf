@@ -12,6 +12,7 @@ use App\Models\Genre;
 use App\Models\Review;
 
 use App\Http\Requests\ReviewRequest;
+use App\Http\Requests\BookRequest;
 
 
 
@@ -22,7 +23,7 @@ class BookController extends Controller
 
 
 
-public function index()
+public function booksIndex()
 {
     $books = Book::with('genres')
         ->withAvg('reviews', 'rating')
@@ -36,7 +37,23 @@ public function index()
 
 
 
-public function show(Request $request)
+public function booksCreate()
+{
+
+    $genres = Genre::all();
+
+    return view('books.create', compact('genres'));
+
+
+}
+
+
+
+
+
+
+
+public function booksShow(Request $request)
 {
 
     $id = $request->route('book');
@@ -52,15 +69,93 @@ public function show(Request $request)
 
 
 
-public function create()
+
+
+
+public function booksStore(BookRequest $request)
 {
 
-    $genres = Genre::all();
+    $book = Book::create([
 
-    return view('books.create', compact('genres'));
+    'user_id' => $request->user()->id,
+
+    'title' => $request->input('title'),
+
+    'author' => $request->input('author'),
+
+    'isbn' => $request->input('isbn'),
+
+    'published_date' => $request->input('published_date'),
+
+    'description' => $request->input('description'),
+
+    'image_url' => $request->input('image_url'),
+
+    ]);
+
+
+    $genreIds = $request->input('genres');
+
+     //本とジャンルの中間テーブルに紐付けする
+    $book->genres()->attach($genreIds);
+
+    Return redirect()->route('books.index');
 
 
 }
+
+
+
+
+
+
+
+public function rankingIndex()
+{
+
+
+
+}
+
+
+
+
+
+
+
+public function favoritesIndex()
+{
+
+
+
+}
+
+
+
+
+
+
+
+
+public function genresIndex()
+{
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -197,7 +292,7 @@ public function reviewsUpdate()
 
 
 
-public function bookEdit(Request $request)
+public function booksEdit(Request $request)
 {
 
     $bookId = $request->route('book');
@@ -221,7 +316,7 @@ public function bookEdit(Request $request)
 
 
 
-public function bookDestroy(Book $book)
+public function booksDestroy(Book $book)
 {
 
     $this->authorize('delete', $book);
@@ -234,7 +329,7 @@ public function bookDestroy(Book $book)
 
 
 
-public function bookUpdate()
+public function booksUpdate()
 {
 
 

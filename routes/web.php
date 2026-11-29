@@ -6,40 +6,41 @@ use App\Http\Controllers\BookController;
 
 
 //書籍一覧画面
-Route::get('/', [BookController::class, 'index'])
+Route::get('/', [BookController::class, 'booksIndex'])
     ->name('books.index');
 
 
 //書籍登録画面
-Route::get('/books/create', [BookController::class, 'create'])
+Route::get('/books/create', [BookController::class, 'booksCreate'])
     ->middleware('auth')
     ->name('books.create');
 
 
 
 //書籍登録画面の登録ボタン
-Route::get('/books', [BookController::class, 'store'])
+Route::post('/books', [BookController::class, 'booksStore'])
+    ->middleware('auth')
     ->name('books.store');
 
 
 
 //
-Route::get('/ranking', [BookController::class, 'index'])
+Route::get('/ranking', [BookController::class, 'rankingIndex'])
     ->name('ranking.index');
 
 //
-Route::get('/favorites', [BookController::class, 'index'])
+Route::get('/favorites', [BookController::class, 'favoritesIndex'])
     ->name('favorites.index');
 
 //
-Route::get('/genres', [BookController::class, 'index'])
+Route::get('/genres', [BookController::class, 'genresIndex'])
     ->name('genres.index');
 
 
 
 
 //書籍詳細画面を表示する
-Route::get('/books/{book}', [BookController::class, 'show'])
+Route::get('/books/{book}', [BookController::class, 'booksShow'])
     ->name('books.show');
 
 
@@ -51,10 +52,14 @@ Route::post('/books/{book}/favorites', [BookController::class, 'favoritesToggle'
     ->name('favorites.toggle');
 
 
+
+
 //書籍詳細画面にて、「投稿する」ボタンを押すと、レビューが追加される
 Route::post('/books/{book}/reviews', [BookController::class, 'reviewsStore'])
     ->middleware('auth')
     ->name('reviews.store');
+
+
 
 
 
@@ -88,19 +93,19 @@ Route::put('/reviews/{review}', [BookController::class, 'reviewsUpdate'])
 
 
 //書籍詳細画面の編集ボタン
-Route::get('/books/{book}/edit', [BookController::class, 'bookEdit'])
+Route::get('/books/{book}/edit', [BookController::class, 'booksEdit'])
     ->middleware('auth')
     ->name('books.edit');
 
 
 //書籍詳細画面の削除ボタン
-Route::delete('/books/{book}', [BookController::class, 'bookDestroy'])
+Route::delete('/books/{book}', [BookController::class, 'booksDestroy'])
     ->middleware('auth')
     ->name('books.destroy');
 
 
 //書籍編集画面の更新ボタン
-Route::put('/books/{book}', [BookController::class, 'bookUpdate'])
+Route::put('/books/{book}', [BookController::class, 'booksUpdate'])
     ->middleware('auth')
     ->name('books.update');
 
