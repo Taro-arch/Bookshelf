@@ -4,6 +4,11 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+use Illuminate\Validation\Rule;
+
+
+
+
 class BookRequest extends FormRequest
 {
     /**
@@ -20,12 +25,22 @@ class BookRequest extends FormRequest
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
 
+
     public function rules(): array
     {
+
+        $isbnRule = Rule::unique('books', 'isbn');
+
+        // 編集時は、編集対象の書籍自身を重複チェックから除外する
+        if ($book = $this->route('book')) {
+            $isbnRule->ignore($book->id);
+        }
+
+
         return [
             'title' => ['required', 'string'],
             'author' => ['required', 'string'],
-            'isbn' => ['required', 'digits:13', 'unique:books,isbn'],
+            'isbn' => ['required', 'digits:13', $isbnRule],
             'published_date' => ['required', 'date'],
             'description' => ['nullable', 'string'],
             'image_url' => ['nullable', 'url'],
@@ -34,6 +49,7 @@ class BookRequest extends FormRequest
 
         ];
     }
+
 
 
     public function messages(): array

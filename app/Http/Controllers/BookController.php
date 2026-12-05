@@ -14,6 +14,9 @@ use App\Models\Review;
 use App\Http\Requests\ReviewRequest;
 use App\Http\Requests\BookRequest;
 
+use Illuminate\Support\Facades\DB;
+
+
 
 
 class BookController extends Controller
@@ -39,33 +42,18 @@ public function booksIndex()
 
 public function booksCreate()
 {
-
     $genres = Genre::all();
 
     return view('books.create', compact('genres'));
-
-
 }
 
 
 
 
-
-
-
-public function booksShow(Request $request)
+public function booksShow(Book $book)
 {
-
-    $id = $request->route('book');
-
-    $book = Book::find($id);
-
     return view('books.show', compact('book'));
-
 }
-
-
-
 
 
 
@@ -74,35 +62,100 @@ public function booksShow(Request $request)
 
 public function booksStore(BookRequest $request)
 {
+    // バリデーション済みの入力データを取得
+    $validated = $request->validated();
 
+    // 書籍を登録
     $book = Book::create([
+        'user_id' => $request->user()->id,
+        'title' => $validated['title'],
+        'author' => $validated['author'],
+        'isbn' => $validated['isbn'],
+        'published_date' => $validated['published_date'],
+        'description' => $validated['description'],
+        'image_url' => $validated['image_url'],
+    ]);
 
-    'user_id' => $request->user()->id,
+    // 本とジャンルを紐付ける
+    $genreIds = $validated['genres'];
 
-    'title' => $request->input('title'),
+    $book->genres()->attach($genreIds);
 
-    'author' => $request->input('author'),
+    return redirect()->route('books.index');
+}
 
-    'isbn' => $request->input('isbn'),
 
-    'published_date' => $request->input('published_date'),
 
-    'description' => $request->input('description'),
 
-    'image_url' => $request->input('image_url'),
+
+public function booksEdit(Book $book)
+{
+
+    $this->authorize('update', $book);
+
+    $genres = Genre::all();
+
+    return view('books.edit',[
+
+    'book' => $book,
+    'genres' => $genres,
 
     ]);
 
+}
 
-    $genreIds = $request->input('genres');
 
-     //本とジャンルの中間テーブルに紐付けする
-    $book->genres()->attach($genreIds);
 
-    Return redirect()->route('books.index');
 
+public function booksDestroy(Book $book)
+{
+
+    $this->authorize('delete', $book);
+
+    $book->delete();
+
+    return redirect()->route('books.index');
 
 }
+
+
+
+
+public function booksUpdate(BookRequest $request, Book $book)
+{
+
+    $this->authorize('update', $book);
+
+    $validated = $request->validated();
+
+    $genreIDs = $validated['genres'];
+
+    unset($validated['genres']);
+
+
+    DB::transaction(function () use ($book, $validated, $genreIDs) {
+
+        //レコードを更新する（ジャンルIDを除く）
+        $book->update($validated);
+
+        //中間テーブルにジャンルIDを紐づける
+        $book->genres()->sync($genreIDs);
+
+    });
+
+
+    //書籍詳細画面にリダイレクト
+    return redirect()->route('books.show', $book);
+
+}
+
+
+
+
+
+
+
+
 
 
 
@@ -126,6 +179,12 @@ public function rankingIndex()
 public function favoritesIndex()
 {
 
+    $books = Auth::user()
+        ->favoriteBooks()
+        ->paginate(10);
+
+
+    return view('favorites.index', compact('books'));
 
 
 }
@@ -140,6 +199,10 @@ public function favoritesIndex()
 public function genresIndex()
 {
 
+
+    $genres = Genre::withCount('books')->get();
+
+    return view('genres.index', compact('genres'));
 
 
 }
@@ -240,19 +303,15 @@ public function reviewsLike(Request $request)
 
 
 
-public function reviewsEdit(Request $request)
+
+
+
+
+public function reviewsEdit(Review $review)
 {
-
-    //レビュー編集画面を表示する
-
-    $reviewId = $request->route('review');
-
-    $review = Review::findOrFail($reviewId);
-
     $this->authorize('update', $review);
 
     return view('reviews.edit', compact('review'));
-
 }
 
 
@@ -279,10 +338,17 @@ public function reviewsDelete(Request $request)
 
 
 
-public function reviewsUpdate()
+
+public function reviewsUpdate(ReviewRequest $request, Review $review)
 {
 
+    $this->authorize('update', $review);
 
+    $validated = $request->validated();
+
+    $review->update($validated);
+
+    return redirect()->route('books.show', $review->book_id);
 
 }
 
@@ -292,49 +358,25 @@ public function reviewsUpdate()
 
 
 
-public function booksEdit(Request $request)
-{
-
-    $bookId = $request->route('book');
-
-    $book = Book::findOrFail($bookId);
-
-    $this->authorize('update', $book);
-
-    $genres = Genre::all();
-
-    return view('books.edit',[
-
-    'book' => $book,
-    'genres' => $genres,
-
-    ]);
-
-}
 
 
 
 
 
-public function booksDestroy(Book $book)
-{
-
-    $this->authorize('delete', $book);
-
-    $book->delete();
-
-    return redirect()->route('books.index');
-
-}
 
 
 
-public function booksUpdate()
-{
 
 
 
-}
+
+
+
+
+
+
+
+
 
 
 
