@@ -13,6 +13,7 @@ use App\Models\Review;
 
 use App\Http\Requests\ReviewRequest;
 use App\Http\Requests\BookRequest;
+use App\Http\Requests\GenreRequest;
 
 use Illuminate\Support\Facades\DB;
 
@@ -163,17 +164,6 @@ public function booksUpdate(BookRequest $request, Book $book)
 
 
 
-public function rankingIndex()
-{
-
-
-
-}
-
-
-
-
-
 
 
 public function favoritesIndex()
@@ -209,6 +199,87 @@ public function genresIndex()
 
 
 
+public function genresShow(Genre $genre)
+{
+
+    $books = $genre->books()->paginate(10);
+
+    return view('genres.show', compact('genre', 'books'));
+
+}
+
+
+
+
+public function genresCreate()
+{
+    return view('genres.create');
+}
+
+
+
+
+public function genresStore(GenreRequest $request)
+{
+
+    $validated = $request->validated();
+
+    Genre::create($validated);
+
+    //ジャンル一覧画面に戻る
+    return redirect()->route('genres.index');
+
+}
+
+
+
+
+
+public function genresEdit(Genre $genre)
+{
+    return view('genres.edit', compact('genre'));
+
+}
+
+
+
+
+public function genresUpdate(GenreRequest $request, Genre $genre)
+{
+
+    $validated = $request->validated();
+
+    $genre->update($validated);
+
+    return redirect()->route('genres.index');
+
+}
+
+
+
+
+
+public function genresDestroy(Genre $genre)
+{
+
+    //そのジャンルに紐付く書籍数が0冊の場合だけ、そのジャンルは削除できる。
+    //そのジャンルに紐付く書籍数が1冊以上ある場合は、そのジャンルは削除できない。
+
+    if ($genre->books()->count() === 0){
+
+        $genre->delete();
+
+        return redirect()->route('genres.index')
+            ->with('success', '削除に成功しました。');
+
+    }
+
+    //ジャンル一覧画面に戻る
+
+    return redirect()->route('genres.index')
+        ->with('error', 'そのジャンルは書籍が紐づいてるため削除できません。');
+
+}
 
 
 
@@ -351,6 +422,73 @@ public function reviewsUpdate(ReviewRequest $request, Review $review)
     return redirect()->route('books.show', $review->book_id);
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+public function rankingIndex()
+{
+
+    //withAvg()メソッドで「平均評価」を追加属性に加えたコレクションを取得する
+
+    $books = Book::withAvg('reviews', 'rating')->get();
+
+
+    //レビューがある書籍（=評価がついてる書籍）だけ残す
+    //レビューがない書籍（=評価がついてない書籍）は除外する
+
+    $reviewedBooks = $books->reject(function ($value) {
+
+        return $value->reviews_avg_rating === null;
+
+    });
+
+
+
+    //平均評価を降順に並べ替える
+
+    $sortedBooks = $reviewedBooks
+                ->sortByDesc('reviews_avg_rating')
+                ->values();
+
+
+    //上位10冊だけ残す
+    //キーが9より上だったら除外する
+
+    $rankedBooks = $sortedBooks->reject(function ($value, $key) {
+
+        return $key > 9;
+
+    });
+
+
+
+
+    return view('ranking.index', compact('rankedBooks'));
+
+
+
+}
+
+
+
+
+
+
 
 
 

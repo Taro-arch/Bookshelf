@@ -88,6 +88,11 @@ Route::get('/genres/create', [BookController::class, 'genresCreate'])
     ->middleware('auth')
     ->name('genres.create');
 
+//ジャンル登録する
+Route::post('/genres', [BookController::class, 'genresStore'])
+    ->middleware('auth')
+    ->name('genres.store');
+
 //ジャンル詳細画面に遷移する
 Route::get('/genres/{genre}', [BookController::class, 'genresShow'])
     ->middleware('auth')
@@ -97,6 +102,12 @@ Route::get('/genres/{genre}', [BookController::class, 'genresShow'])
 Route::get('/genres/{genre}/edit', [BookController::class, 'genresEdit'])
     ->middleware('auth')
     ->name('genres.edit');
+
+//ジャンルを更新する
+Route::put('/genres/{genre}', [BookController::class, 'genresUpdate'])
+    ->middleware('auth')
+    ->name('genres.update');
+
 
 //ジャンルを削除する
 Route::delete('/genres/{genre}', [BookController::class, 'genresDestroy'])
@@ -109,7 +120,7 @@ Route::delete('/genres/{genre}', [BookController::class, 'genresDestroy'])
 
 
 
-//
+//ランキング一覧を表示する
 Route::get('/ranking', [BookController::class, 'rankingIndex'])
     ->name('ranking.index');
 
