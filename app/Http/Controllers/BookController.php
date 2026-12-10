@@ -41,6 +41,7 @@ public function booksIndex()
 
 
 
+
 public function booksCreate()
 {
     $genres = Genre::all();
@@ -296,25 +297,15 @@ public function genresDestroy(Genre $genre)
 
 public function favoritesToggle(Book $book)
 {
-
     $user = Auth::user();
 
-    //その本がお気に入りに登録されてるかどうか
-    //お気に入りに登録済みならば、中間テーブル(favoritesTable)から削除する。
-    //お気に入りに未登録ならば、中間テーブル(favoritesTable)に追加する。
-
-    if ($user->favoriteBooks->contains($book->id)){
-
+    if ($user->favoriteBooks()->where('book_id', $book->id)->exists()) {
         $user->favoriteBooks()->detach($book->id);
-
-    }else{
-
+    } else {
         $user->favoriteBooks()->attach($book->id);
-
     }
 
     return back();
-
 }
 
 
@@ -348,31 +339,21 @@ public function reviewsStore(ReviewRequest $request, Book $book)
 
 
 
+
 public function reviewsLike(Request $request)
 {
-
     $user = Auth::user();
-
     $reviewId = $request->route('review');
 
-    //いいね済みならば、中間テーブル(reviewLikesTable)から削除する。
-    //いいねをまだしてないならば、中間テーブル(reviewLikesTable)に追加する。
-
-    if ($user->likedReviews->contains($reviewId)){
-
+    // メソッド呼び出し（）で毎回DBに直接確認する
+    if ($user->likedReviews()->where('review_id', $reviewId)->exists()) {
         $user->likedReviews()->detach($reviewId);
-
-    }else{
-
+    } else {
         $user->likedReviews()->attach($reviewId);
-
     }
 
     return back();
-
 }
-
-
 
 
 

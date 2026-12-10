@@ -1,8 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\BookController;
+
+
+
 
 
 //書籍一覧画面
