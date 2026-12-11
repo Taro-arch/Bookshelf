@@ -2,16 +2,15 @@
 
 namespace Tests\Feature\Genres;
 
-use App\Models\User;
 use App\Models\Book;
 use App\Models\Genre;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class GenresIndexTest extends TestCase
 {
     use RefreshDatabase;
-
 
     // ジャンル一覧画面を表示できる
     public function test_user_can_view_genres_with_book_counts(): void
@@ -36,7 +35,6 @@ class GenresIndexTest extends TestCase
         $response->assertSee('1');
     }
 
-
     // 未認証ユーザーはジャンル一覧画面を表示できない
     public function test_guest_cannot_view_genres(): void
     {
@@ -44,7 +42,6 @@ class GenresIndexTest extends TestCase
 
         $response->assertRedirect('/login');
     }
-
 
     // ジャンル名から詳細画面に遷移できる
     public function test_user_can_view_genre_detail(): void
@@ -69,7 +66,6 @@ class GenresIndexTest extends TestCase
         $response->assertSee('テスト書籍');
     }
 
-
     // ジャンル登録画面に遷移できる
     public function test_user_can_view_genre_create_page(): void
     {
@@ -80,7 +76,6 @@ class GenresIndexTest extends TestCase
 
         $response->assertOk();
     }
-
 
     // ジャンル編集画面に遷移できる
     public function test_user_can_view_genre_edit_page(): void
@@ -98,7 +93,6 @@ class GenresIndexTest extends TestCase
 
         $response->assertSee('テストジャンル');
     }
-
 
     // 書籍が紐付いていないジャンルは削除できる
     public function test_user_can_delete_genre_without_books(): void
@@ -120,7 +114,6 @@ class GenresIndexTest extends TestCase
             'id' => $genre->id,
         ]);
     }
-
 
     // 書籍が紐付いているジャンルは削除できない
     public function test_user_cannot_delete_genre_with_books(): void
@@ -147,7 +140,6 @@ class GenresIndexTest extends TestCase
             'name' => '削除できないジャンル',
         ]);
     }
-
 
     // テスト用の書籍を作成する
     private function createBook(User $user): Book

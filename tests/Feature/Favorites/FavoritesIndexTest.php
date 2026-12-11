@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\Favorites;
 
-use App\Models\User;
 use App\Models\Book;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Tests\TestCase;
@@ -105,7 +105,7 @@ class FavoritesIndexTest extends TestCase
     {
         return Book::create([
             'user_id' => $user->id,
-            'title' => 'テスト書籍' . $number,
+            'title' => 'テスト書籍'.$number,
             'author' => 'テスト著者',
             'isbn' => sprintf('%013d', $number),
             'published_date' => '2025-01-01',

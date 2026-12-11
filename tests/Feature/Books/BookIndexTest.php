@@ -25,9 +25,9 @@ class BookIndexTest extends TestCase
         for ($i = 1; $i <= 11; $i++) {
             $book = Book::create([
                 'user_id' => $user->id,
-                'title' => 'テスト書籍' . $i,
+                'title' => 'テスト書籍'.$i,
                 'author' => 'テスト著者',
-                'isbn' => '1234567890' . str_pad($i, 3, '0', STR_PAD_LEFT),
+                'isbn' => '1234567890'.str_pad($i, 3, '0', STR_PAD_LEFT),
                 'published_date' => '2025-01-01',
                 'description' => 'テスト説明',
                 'image_url' => null,
@@ -73,11 +73,11 @@ class BookIndexTest extends TestCase
         $response->assertOk();
 
         $response->assertSee(
-            'href="' . route('books.show', $book) . '"',
+            'href="'.route('books.show', $book).'"',
             false
         );
 
-        $detailResponse = $this->get('/books/' . $book->id);
+        $detailResponse = $this->get('/books/'.$book->id);
 
         $detailResponse->assertOk();
     }
@@ -107,4 +107,3 @@ class BookIndexTest extends TestCase
         $response->assertOk();
     }
 }
-

@@ -8,11 +8,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-use App\Models\Book;
-use App\Models\Review;
-
-
-
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -53,29 +48,21 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-
-
-
-    //ユーザーが本をお気に入りに入れる（多対多）
+    // ユーザーが本をお気に入りに入れる（多対多）
     public function favoriteBooks()
     {
         return $this->belongsToMany(Book::class, 'favorites');
     }
 
-
-    //ユーザーがレビューを投稿する（１対多）
+    // ユーザーがレビューを投稿する（１対多）
     public function reviews()
     {
-    return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class);
     }
 
-
-    //ユーザーがレビューに「いいね」を押す（多対多）
+    // ユーザーがレビューに「いいね」を押す（多対多）
     public function likedReviews()
     {
-    return $this->belongsToMany(Review::class, 'review_likes');
+        return $this->belongsToMany(Review::class, 'review_likes');
     }
-
-
-
 }

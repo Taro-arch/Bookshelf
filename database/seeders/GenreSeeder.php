@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Genre;
+use Illuminate\Database\Seeder;
 
 class GenreSeeder extends Seeder
 {
@@ -16,29 +15,24 @@ class GenreSeeder extends Seeder
 
         $names = [
 
-        '小説',
-        'ビジネス',
-        '技術書',
-        '自己啓発',
-        'エッセイ',
-        '歴史',
-        '科学',
-        '芸術',
-        '料理',
-        '旅行',
+            '小説',
+            'ビジネス',
+            '技術書',
+            '自己啓発',
+            'エッセイ',
+            '歴史',
+            '科学',
+            '芸術',
+            '料理',
+            '旅行',
 
         ];
 
-        foreach($names as $name){
+        foreach ($names as $name) {
 
-        Genre::firstOrCreate(['name' => $name]);
+            Genre::firstOrCreate(['name' => $name]);
 
         }
 
-
     }
 }
-
-
-
-

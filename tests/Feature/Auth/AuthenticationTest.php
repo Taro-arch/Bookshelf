@@ -66,7 +66,7 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertSee(
-            'href="' . route('register') . '"',
+            'href="'.route('register').'"',
             false
         );
     }
