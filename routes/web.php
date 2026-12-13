@@ -31,7 +31,7 @@ Route::put('/books/{book}', [BookController::class, 'booksUpdate'])
     ->middleware('auth')
     ->name('books.update');
 
-// 書籍詳細画面にて、お気に入りボタンを押す
+// 書籍詳細画面にて、「お気に入り」ボタンを押す
 Route::post('/books/{book}/favorites', [BookController::class, 'favoritesToggle'])
     ->middleware('auth')
     ->name('favorites.toggle');
@@ -90,7 +90,7 @@ Route::delete('/genres/{genre}', [BookController::class, 'genresDestroy'])
 Route::get('/ranking', [BookController::class, 'rankingIndex'])
     ->name('ranking.index');
 
-// 書籍詳細画面にて、「いいね」ボタンを押す
+// 書籍詳細画面にて、レビューの「いいね」ボタンを押す
 Route::post('/reviews/{review}/like', [BookController::class, 'reviewsLike'])
     ->middleware('auth')
     ->name('reviews.like');

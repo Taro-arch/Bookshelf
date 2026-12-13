@@ -57,7 +57,9 @@ class BookController extends Controller
 
         $book->genres()->attach($genreIds);
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')
+            ->with('success', '書籍を登録しました。');
+
     }
 
     public function booksEdit(Book $book)
@@ -83,7 +85,8 @@ class BookController extends Controller
 
         $book->delete();
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')
+            ->with('success', '書籍を削除しました。');
 
     }
 
@@ -109,7 +112,8 @@ class BookController extends Controller
         });
 
         // 書籍詳細画面にリダイレクト
-        return redirect()->route('books.show', $book);
+        return redirect()->route('books.show', $book)
+            ->with('success', '書籍情報を更新しました。');
 
     }
 
@@ -155,7 +159,8 @@ class BookController extends Controller
         Genre::create($validated);
 
         // ジャンル一覧画面に戻る
-        return redirect()->route('genres.index');
+        return redirect()->route('genres.index')
+            ->with('success', 'ジャンルを登録しました');
 
     }
 
@@ -172,7 +177,8 @@ class BookController extends Controller
 
         $genre->update($validated);
 
-        return redirect()->route('genres.index');
+        return redirect()->route('genres.index')
+            ->with('success', 'ジャンルを更新しました');
 
     }
 
@@ -189,12 +195,12 @@ class BookController extends Controller
             return redirect()->route('genres.index')
                 ->with('success', '削除に成功しました。');
 
+        }else{
+
+            return redirect()->route('genres.index')
+                ->with('error', 'そのジャンルは書籍が登録されているため削除できません。');
+
         }
-
-        // ジャンル一覧画面に戻る
-
-        return redirect()->route('genres.index')
-            ->with('error', 'そのジャンルは書籍が紐づいてるため削除できません。');
 
     }
 
@@ -227,20 +233,19 @@ class BookController extends Controller
 
         ]);
 
-        return redirect()->route('books.show', $book);
+        return redirect()->route('books.show', $book)
+            ->with('success', 'レビューを登録しました。');
 
     }
 
-    public function reviewsLike(Request $request)
+    public function reviewsLike(Request $request, Review $review)
     {
         $user = Auth::user();
-        $reviewId = $request->route('review');
 
-        // メソッド呼び出し（）で毎回DBに直接確認する
-        if ($user->likedReviews()->where('review_id', $reviewId)->exists()) {
-            $user->likedReviews()->detach($reviewId);
+        if ($user->likedReviews()->where('review_id', $review->id)->exists()) {
+            $user->likedReviews()->detach($review->id);
         } else {
-            $user->likedReviews()->attach($reviewId);
+            $user->likedReviews()->attach($review->id);
         }
 
         return back();
@@ -253,20 +258,15 @@ class BookController extends Controller
         return view('reviews.edit', compact('review'));
     }
 
-    public function reviewsDelete(Request $request)
+    public function reviewsDelete(Review $review)
     {
-
-        // 削除ボタンを押して、自分のレビューを削除する
-
-        $reviewId = $request->route('review');
-
-        $review = Review::findOrFail($reviewId);
 
         $this->authorize('delete', $review);
 
         $review->delete();
 
-        return back();
+        return redirect()->route('books.show', $review->book_id)
+            ->with('success', 'レビューを削除しました。');
 
     }
 
@@ -279,7 +279,8 @@ class BookController extends Controller
 
         $review->update($validated);
 
-        return redirect()->route('books.show', $review->book_id);
+        return redirect()->route('books.show', $review->book_id)
+            ->with('success', 'レビューを更新しました。');
 
     }
 
