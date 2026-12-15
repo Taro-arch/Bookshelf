@@ -12,7 +12,7 @@ class GenreTest extends TestCase
     // fillableの確認
     public function test_fillable()
     {
-        $genre = new Genre();
+        $genre = new Genre;
 
         $this->assertSame([
             'name',
@@ -22,7 +22,7 @@ class GenreTest extends TestCase
     // 本との多対多
     public function test_books_relation()
     {
-        $relation = (new Genre())->books();
+        $relation = (new Genre)->books();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertInstanceOf(Book::class, $relation->getRelated());

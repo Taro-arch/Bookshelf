@@ -14,7 +14,7 @@ class UserTest extends TestCase
     // fillableの確認
     public function test_fillable()
     {
-        $user = new User();
+        $user = new User;
 
         $this->assertSame([
             'name',
@@ -31,7 +31,7 @@ class UserTest extends TestCase
     // hiddenの確認
     public function test_hidden()
     {
-        $user = new User();
+        $user = new User;
 
         $this->assertSame([
             'password',
@@ -42,7 +42,7 @@ class UserTest extends TestCase
     // castsの確認
     public function test_casts()
     {
-        $user = new User();
+        $user = new User;
 
         $casts = $user->getCasts();
 
@@ -53,7 +53,7 @@ class UserTest extends TestCase
     // お気に入りの本との多対多
     public function test_favorite_books_relation()
     {
-        $relation = (new User())->favoriteBooks();
+        $relation = (new User)->favoriteBooks();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertInstanceOf(Book::class, $relation->getRelated());
@@ -63,7 +63,7 @@ class UserTest extends TestCase
     // レビューとの1対多
     public function test_reviews_relation()
     {
-        $relation = (new User())->reviews();
+        $relation = (new User)->reviews();
 
         $this->assertInstanceOf(HasMany::class, $relation);
         $this->assertInstanceOf(Review::class, $relation->getRelated());
@@ -73,7 +73,7 @@ class UserTest extends TestCase
     // いいねしたレビューとの多対多
     public function test_liked_reviews_relation()
     {
-        $relation = (new User())->likedReviews();
+        $relation = (new User)->likedReviews();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertInstanceOf(Review::class, $relation->getRelated());

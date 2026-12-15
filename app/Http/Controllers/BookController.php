@@ -195,7 +195,7 @@ class BookController extends Controller
             return redirect()->route('genres.index')
                 ->with('success', '削除に成功しました。');
 
-        }else{
+        } else {
 
             return redirect()->route('genres.index')
                 ->with('error', 'そのジャンルは書籍が登録されているため削除できません。');

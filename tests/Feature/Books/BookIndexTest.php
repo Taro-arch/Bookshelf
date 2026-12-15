@@ -36,8 +36,10 @@ class BookIndexTest extends TestCase
             $book->genres()->attach($genre->id);
         }
 
+        // 書籍一覧画面（トップページ）にGETリクエストを送信してレスポンスを戻す
         $response = $this->get('/');
 
+        // HTTPステータスコードが 200 OK であることを確認する
         $response->assertOk();
 
         // 1ページあたり10件であること

@@ -15,7 +15,7 @@ class BookTest extends TestCase
     // fillableの確認
     public function test_fillable()
     {
-        $book = new Book();
+        $book = new Book;
 
         $this->assertSame([
             'user_id',
@@ -31,7 +31,7 @@ class BookTest extends TestCase
     // ジャンルとの多対多
     public function test_genres_relation()
     {
-        $relation = (new Book())->genres();
+        $relation = (new Book)->genres();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertInstanceOf(Genre::class, $relation->getRelated());
@@ -41,7 +41,7 @@ class BookTest extends TestCase
     // お気に入りユーザーとの多対多
     public function test_users_relation()
     {
-        $relation = (new Book())->users();
+        $relation = (new Book)->users();
 
         $this->assertInstanceOf(BelongsToMany::class, $relation);
         $this->assertInstanceOf(User::class, $relation->getRelated());
@@ -51,7 +51,7 @@ class BookTest extends TestCase
     // レビューとの1対多
     public function test_reviews_relation()
     {
-        $relation = (new Book())->reviews();
+        $relation = (new Book)->reviews();
 
         $this->assertInstanceOf(HasMany::class, $relation);
         $this->assertInstanceOf(Review::class, $relation->getRelated());

@@ -75,7 +75,7 @@ DB_PASSWORD=password
 ※ M1/M2/M3 Mac（Apple Silicon）でMySQLコンテナの起動時にプラットフォーム関連のエラーが発生する場合は、compose.yamlのmysqlサービスに以下を追加してください。
 
 ```yaml
-platform: 'linux/amd64'
+platform: "linux/amd64"
 ```
 
 ### 5. アプリケーションキーの生成
@@ -102,7 +102,7 @@ platform: 'linux/amd64'
 ./vendor/bin/sail npm run dev
 ```
 
-※開発中はVite開発サーバーを起動した状態にしてください。
+※ 開発中はVite開発サーバーを起動した状態にしてください。
 
 ### 9. phpMyAdmin
 
@@ -114,100 +114,103 @@ http://localhost:8080
 
 ## 4. 使用技術
 
-| 分類 | 技術 |
-|---|---|
-| 言語 | PHP 8.2 |
-| フレームワーク | Laravel 10.x |
-| 認証 | Laravel Fortify |
-| API認証 | Laravel Sanctum |
-| データベース | MySQL 8.4 |
-| 開発環境 | Docker / Laravel Sail |
-| フロントエンド | Blade |
-| CSSフレームワーク | Tailwind CSS 3.4 |
-| JavaScript | Alpine.js 3.x |
-| ビルドツール | Vite 5.x |
-| テスト | PHPUnit 10.x |
+| 分類              | 技術                  |
+| ----------------- | --------------------- |
+| 言語              | PHP 8.2               |
+| フレームワーク    | Laravel 10.x          |
+| 認証              | Laravel Fortify       |
+| API認証           | Laravel Sanctum       |
+| データベース      | MySQL 8.4             |
+| 開発環境          | Docker / Laravel Sail |
+| フロントエンド    | Blade                 |
+| CSSフレームワーク | Tailwind CSS 3.4      |
+| JavaScript        | Alpine.js 3.x         |
+| ビルドツール      | Vite 5.x              |
+| テスト            | PHPUnit 10.x          |
 
 ## 5. 作成者
 
 高松太郎
 
-## 6. APIエンドポイント一覧
+## 6. Webルート一覧
 
 ### 書籍関連
 
-| メソッド | パス | 概要 |
-|---|---|---|
-| GET | / | 書籍一覧 |
-| GET | /books/create | 書籍登録画面 |
-| POST | /books | 書籍登録 |
-| GET | /books/{book} | 書籍詳細 |
-| GET | /books/{book}/edit | 書籍編集画面 |
-| PUT | /books/{book} | 書籍更新 |
-| DELETE | /books/{book} | 書籍削除 |
-| POST | /books/{book}/favorites | お気に入り登録・解除 |
-| GET | /favorites | お気に入り一覧 |
-| GET | /ranking | 書籍ランキング |
+| メソッド | URI                       | 処理                 |
+| -------- | ------------------------- | -------------------- |
+| GET      | `/`                       | 書籍一覧             |
+| GET      | `/books/create`           | 書籍登録画面         |
+| POST     | `/books`                  | 書籍登録             |
+| GET      | `/books/{book}`           | 書籍詳細             |
+| GET      | `/books/{book}/edit`      | 書籍編集画面         |
+| PUT      | `/books/{book}`           | 書籍更新             |
+| DELETE   | `/books/{book}`           | 書籍削除             |
+| POST     | `/books/{book}/favorites` | お気に入り登録・解除 |
+| GET      | `/favorites`              | お気に入り一覧       |
+| GET      | `/ranking`                | 書籍ランキング       |
 
 ### ジャンル関連
 
-| メソッド | パス | 概要 |
-|---|---|---|
-| GET | /genres | ジャンル一覧 |
-| GET | /genres/create | ジャンル登録画面 |
-| POST | /genres | ジャンル登録 |
-| GET | /genres/{genre} | ジャンル別書籍一覧 |
-| GET | /genres/{genre}/edit | ジャンル編集画面 |
-| PUT | /genres/{genre} | ジャンル更新 |
-| DELETE | /genres/{genre} | ジャンル削除 |
+| メソッド | URI                    | 処理               |
+| -------- | ---------------------- | ------------------ |
+| GET      | `/genres`              | ジャンル一覧       |
+| GET      | `/genres/create`       | ジャンル登録画面   |
+| POST     | `/genres`              | ジャンル登録       |
+| GET      | `/genres/{genre}`      | ジャンル別書籍一覧 |
+| GET      | `/genres/{genre}/edit` | ジャンル編集画面   |
+| PUT      | `/genres/{genre}`      | ジャンル更新       |
+| DELETE   | `/genres/{genre}`      | ジャンル削除       |
 
 ### レビュー関連
 
-| メソッド | パス | 概要 |
-|---|---|---|
-| POST | /books/{book}/reviews | レビュー投稿 |
-| GET | /reviews/{review}/edit | レビュー編集画面 |
-| PUT | /reviews/{review} | レビュー更新 |
-| DELETE | /reviews/{review} | レビュー削除 |
-| POST | /reviews/{review}/like | レビューへのいいね |
+| メソッド | URI                      | 処理               |
+| -------- | ------------------------ | ------------------ |
+| POST     | `/books/{book}/reviews`  | レビュー投稿       |
+| GET      | `/reviews/{review}/edit` | レビュー編集画面   |
+| PUT      | `/reviews/{review}`      | レビュー更新       |
+| DELETE   | `/reviews/{review}`      | レビュー削除       |
+| POST     | `/reviews/{review}/like` | レビューへのいいね |
 
 ### 認証関連
 
-| メソッド | パス | 概要 |
-|---|---|---|
-| GET | /register | ユーザー登録画面 |
-| POST | /register | ユーザー登録 |
-| GET | /login | ログイン画面 |
-| POST | /login | ログイン処理 |
-| POST | /logout | ログアウト |
-| GET | /forgot-password | パスワード再設定申請画面 |
-| POST | /forgot-password | 再設定メール送信 |
-| GET | /reset-password/{token} | パスワード再設定画面 |
-| POST | /reset-password | パスワード更新 |
-| GET | /two-factor-challenge | 二段階認証画面 |
-| POST | /two-factor-challenge | 二段階認証処理 |
-| GET | /user/confirm-password | パスワード確認画面 |
-| POST | /user/confirm-password | パスワード確認処理 |
-| GET | /user/confirmed-password-status | パスワード確認状態 |
-| PUT | /user/password | パスワード変更 |
-| PUT | /user/profile-information | プロフィール情報更新 |
-| POST | /user/two-factor-authentication | 二段階認証有効化 |
-| DELETE | /user/two-factor-authentication | 二段階認証無効化 |
-| GET | /user/two-factor-qr-code | 二段階認証QRコード取得 |
-| GET | /user/two-factor-recovery-codes | リカバリーコード取得 |
-| POST | /user/two-factor-recovery-codes | リカバリーコード再生成 |
-| GET | /user/two-factor-secret-key | 二段階認証シークレットキー取得 |
+| メソッド | URI                                         | 処理                           |
+| -------- | ------------------------------------------- | ------------------------------ |
+| GET      | `/register`                                 | ユーザー登録画面               |
+| POST     | `/register`                                 | ユーザー登録                   |
+| GET      | `/login`                                    | ログイン画面                   |
+| POST     | `/login`                                    | ログイン処理                   |
+| POST     | `/logout`                                   | ログアウト                     |
+| GET      | `/forgot-password`                          | パスワード再設定申請画面       |
+| POST     | `/forgot-password`                          | 再設定メール送信               |
+| GET      | `/reset-password/{token}`                   | パスワード再設定画面           |
+| POST     | `/reset-password`                           | パスワード更新                 |
+| GET      | `/two-factor-challenge`                     | 二段階認証画面                 |
+| POST     | `/two-factor-challenge`                     | 二段階認証処理                 |
+| GET      | `/user/confirm-password`                    | パスワード確認画面             |
+| POST     | `/user/confirm-password`                    | パスワード確認処理             |
+| GET      | `/user/confirmed-password-status`           | パスワード確認状態             |
+| POST     | `/user/confirmed-two-factor-authentication` | 二段階認証の確認               |
+| PUT      | `/user/password`                            | パスワード変更                 |
+| PUT      | `/user/profile-information`                 | プロフィール情報更新           |
+| POST     | `/user/two-factor-authentication`           | 二段階認証有効化               |
+| DELETE   | `/user/two-factor-authentication`           | 二段階認証無効化               |
+| GET      | `/user/two-factor-qr-code`                  | 二段階認証QRコード取得         |
+| GET      | `/user/two-factor-recovery-codes`           | リカバリーコード取得           |
+| POST     | `/user/two-factor-recovery-codes`           | リカバリーコード再生成         |
+| GET      | `/user/two-factor-secret-key`               | 二段階認証シークレットキー取得 |
 
-### その他
+## 7. APIエンドポイント一覧
 
-| メソッド | パス | 概要 |
-|---|---|---|
-| GET | /api/user | 認証ユーザー情報取得 |
-| GET | /sanctum/csrf-cookie | CSRF Cookie取得 |
+### 書籍関連
 
-## 7. 開発環境URL
+| メソッド | URI                    | 処理               |
+| -------- | ---------------------- | ------------------ |
+| GET      | `/api/v1/books`        | 書籍一覧取得・検索 |
+| GET      | `/api/v1/books/{book}` | 書籍詳細取得       |
 
-| 項目 | URL |
-|---|---|
-| BookShelf | http://localhost |
+## 8. 開発環境URL
+
+| 項目       | URL                   |
+| ---------- | --------------------- |
+| BookShelf  | http://localhost      |
 | phpMyAdmin | http://localhost:8080 |
