@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BookRequest;
 use App\Http\Resources\BookResource;
 use App\Http\Resources\BookShowResource;
 use App\Models\Book;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
 {
@@ -41,5 +43,51 @@ class BookController extends Controller
         $book->load(['genres', 'reviews.user']);
 
         return new BookShowResource($book);
+    }
+
+    public function store(BookRequest $request)
+    {
+        $validated = $request->validated();
+
+        return DB::transaction(function () use ($validated, $request) {
+            $genreIds = $validated['genres'];
+            unset($validated['genres']);
+
+            $validated['user_id'] = $request->user()->id;
+
+            $book = Book::create($validated);
+            $book->genres()->sync($genreIds);
+
+            return response()->json([
+                'message' => '書籍を登録しました',
+                'book' => $book->load('genres'),
+            ], 201, [], JSON_UNESCAPED_UNICODE);
+        });
+    }
+
+    public function update(BookRequest $request, Book $book)
+    {
+        $validated = $request->validated();
+
+        $genreIds = $validated['genres'];
+        unset($validated['genres']);
+
+        $book->update($validated);
+
+        $book->genres()->sync($genreIds);
+
+        return response()->json([
+            'message' => '書籍を更新しました',
+            'book' => $book->load('genres'),
+        ], 200, [], JSON_UNESCAPED_UNICODE);
+    }
+
+    public function destroy(Book $book)
+    {
+        $book->delete();
+
+        return response()->json([
+            'message' => '書籍を削除しました',
+        ], 200, [], JSON_UNESCAPED_UNICODE);
     }
 }
